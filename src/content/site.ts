@@ -10,7 +10,7 @@
 // Set to `false` to hide the section and its "Team" menu links.
 // Nothing is deleted: the people below stay in this file, so set it back to
 // `true` whenever you want the section to reappear.
-export const SHOW_TRUSTEES = true;
+export const SHOW_TRUSTEES = false;
 
 // Contact + social links used across the site.
 export const CONTACT_EMAIL = 'clark@inertiaed.org';
