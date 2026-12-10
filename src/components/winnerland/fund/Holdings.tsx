@@ -119,6 +119,7 @@ export default function Holdings({ holdings, f, onOpen }: Props) {
                     <div className="wl-small wl-muted">
                       {h.isGroup ? `${h.quantity} picks` : `${h.quantity.toLocaleString('en-NZ', { maximumFractionDigits: 4 })} units`}
                     </div>
+                    <div className="wl-small wl-muted wl-show-sm">{h.weight.toFixed(1)}% of fund</div>
                   </td>
                   <td className="wl-right">
                     <div className={`wl-num wl-tone-${tone(h.unrealized)}`}>

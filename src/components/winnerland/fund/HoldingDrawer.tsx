@@ -80,6 +80,10 @@ export default function HoldingDrawer({ holding, f, onClose }: { holding: Holdin
             <dd className="wl-num">{money(holding.value / f)}</dd>
           </div>
           <div>
+            <dt>Share of fund</dt>
+            <dd className="wl-num">{holding.weight.toFixed(1)}%</dd>
+          </div>
+          <div>
             <dt>Gain</dt>
             <dd className={`wl-num wl-tone-${tone(holding.unrealized)}`}>
               {holding.unrealized != null ? money(holding.unrealized / f, { sign: true }) : '—'}{' '}

@@ -1034,6 +1034,11 @@
     display: none;
   }
 }
+@media (min-width: 720px) {
+  .wl-show-sm {
+    display: none;
+  }
+}
 
 /* ── Allocation ────────────────────────────────────────────────────────── */
 
