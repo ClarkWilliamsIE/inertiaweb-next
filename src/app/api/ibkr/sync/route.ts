@@ -1,28 +1,8 @@
-import { fetchFlexStatement, flexConfig } from '@/lib/ibkr/flex';
-import { parseFlexStatement } from '@/lib/ibkr/parse';
-import { finishSyncRun, startSyncRun, storeFlexResult } from '@/lib/ibkr/store';
-import { errorResponse, getServiceSupabase, HttpError, isAdminEmail, requireMember } from '@/lib/supabase/server';
+import { runSync } from '@/lib/ibkr/sync';
+import { errorResponse, HttpError, isAdminEmail, requireMember } from '@/lib/supabase/server';
 
 export const dynamic = 'force-dynamic';
 export const maxDuration = 60;
-
-async function runSync(trigger: string, range?: { from?: string; to?: string }) {
-  const db = getServiceSupabase();
-  const runId = await startSyncRun(db, trigger);
-  try {
-    const { token, queryId } = flexConfig();
-    const xml = await fetchFlexStatement({ token, queryId, fromDate: range?.from, toDate: range?.to, timeoutMs: 45_000 });
-    const parsed = parseFlexStatement(xml);
-    const counts = await storeFlexResult(db, parsed);
-    const message = `Imported ${counts.navDays} days of account value, ${counts.positions} holdings, ${counts.trades} trades and ${counts.cashTransactions} cash movements.`;
-    await finishSyncRun(db, runId, 'success', message, counts);
-    return Response.json({ ok: true, message, counts });
-  } catch (err) {
-    const message = err instanceof Error ? err.message : String(err);
-    await finishSyncRun(db, runId, 'error', message);
-    return Response.json({ ok: false, error: message }, { status: 502 });
-  }
-}
 
 /** Vercel Cron calls this with `Authorization: Bearer $CRON_SECRET`. */
 export async function GET(req: Request) {

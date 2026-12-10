@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
 import { relativeTime } from '@/lib/winnerland/format';
 import { SAFE_FUND } from '@/lib/winnerland/rules';
@@ -66,6 +66,19 @@ export default function FundPage() {
     return () => {
       alive = false;
     };
+  }, [api, load]);
+
+  // Once per page open, ask the server to pull from IBKR if the data is more than
+  // ~20 hours old (the server decides, so many visitors still mean one sync a day).
+  const autoSynced = useRef(false);
+  useEffect(() => {
+    if (autoSynced.current) return;
+    autoSynced.current = true;
+    api<{ synced?: boolean }>('/api/ibkr/sync/auto', { method: 'POST' })
+      .then((r) => {
+        if (r?.synced) load();
+      })
+      .catch(() => {});
   }, [api, load]);
 
   // Refresh every minute while a market is open, otherwise every 10 minutes.

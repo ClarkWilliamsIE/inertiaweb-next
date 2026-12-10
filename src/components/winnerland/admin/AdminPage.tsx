@@ -27,7 +27,7 @@ interface Entrant {
   start_price: number;
 }
 
-const TRIGGER: Record<string, string> = { cron: 'Scheduled', manual: 'Sync now', upload: 'File upload' };
+const TRIGGER: Record<string, string> = { cron: 'Scheduled', manual: 'Sync now', upload: 'File upload', auto: 'Page open' };
 
 export default function AdminPage() {
   const { api } = useMember();
